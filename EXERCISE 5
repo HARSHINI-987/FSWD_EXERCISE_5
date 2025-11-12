@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feedback Form</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #89f7fe, #66a6ff);
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      background-color: white;
+      width: 90%;
+      max-width: 450px;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0px 4px 12px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+
+    h2 {
+      color: #0077b6;
+      margin-bottom: 20px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    label {
+      text-align: left;
+      font-weight: 600;
+      color: #333;
+    }
+
+    input, textarea, select {
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 14px;
+      width: 100%;
+    }
+
+    textarea {
+      resize: none;
+    }
+
+    button {
+      background-color: #0077b6;
+      color: white;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #005f86;
+    }
+
+    .message {
+      margin-top: 15px;
+      color: green;
+      font-weight: bold;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Feedback Form</h2>
+    <form id="feedbackForm">
+      <label for="name">Full Name:</label>
+      <input type="text" id="name" placeholder="Enter your name" required>
+
+      <label for="email">Email:</label>
+      <input type="email" id="email" placeholder="Enter your email" required>
+
+      <label for="rating">Rate Our Service:</label>
+      <select id="rating" required>
+        <option value="">--Select Rating--</option>
+        <option value="Excellent">Excellent ⭐⭐⭐⭐⭐</option>
+        <option value="Good">Good ⭐⭐⭐⭐</option>
+        <option value="Average">Average ⭐⭐⭐</option>
+        <option value="Poor">Poor ⭐⭐</option>
+        <option value="Very Poor">Very Poor ⭐</option>
+      </select>
+
+      <label for="comments">Your Feedback:</label>
+      <textarea id="comments" rows="4" placeholder="Write your feedback here..." required></textarea>
+
+      <button type="submit">Submit Feedback</button>
+    </form>
+
+    <div class="message" id="thankYouMsg">✅ Thank you for your feedback!</div>
+  </div>
+
+  <script>
+    document.getElementById("feedbackForm").addEventListener("submit", function(event) {
+      event.preventDefault();  // prevent page reload
+
+      // Show thank you message
+      const msg = document.getElementById("thankYouMsg");
+      msg.style.display = "block";
+
+      // Clear form
+      document.getElementById("feedbackForm").reset();
+
+      // Hide message after few seconds
+      setTimeout(() => {
+        msg.style.display = "none";
+      }, 3000);
+    });
+  </script>
+
+</body>
+</html>
